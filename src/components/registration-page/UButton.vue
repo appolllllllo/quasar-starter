@@ -4,12 +4,11 @@
 </template>
 
 <script setup lang="ts">
-defineProps({
-  label: {
-    type: String,
-    required: true
-  }
-})
+defineProps<{
+  label: string
+}>();
 
-const emit = defineEmits(['click']);
+const emit = defineEmits<{
+  (name: 'click'): void
+}>();
 </script>

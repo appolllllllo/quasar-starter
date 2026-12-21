@@ -5,23 +5,29 @@ import UModal from '@/components/registration-page/UModal.vue'
 import UInput from '@/components/registration-page/UInput.vue'
 import UForm from '@/components/registration-page/UForm.vue'
 
+interface UserData {
+  name: string;
+  phone: string;
+  email: string;
+}
+
 const isModalOpen = ref(false);
 const isDataSaved = ref(false);
 
-const formData = ref({
+const formData = ref<UserData>({
   name: '',
   phone: '',
   email: ''
 });
 
-const savedData = ref({
+const savedData = ref<UserData>({
   name: '',
   phone: '',
   email: ''
 });
 
 function openModal() {
-  isModalOpen.value = true
+  isModalOpen.value = true;
 };
 
 function saveData() {

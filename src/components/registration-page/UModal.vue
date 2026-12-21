@@ -19,16 +19,12 @@
 </template>
 
 <script setup lang="ts">
-defineProps({
-  modelValue: {
-    type: Boolean,
-    required: true
-  },
-  title: {
-    type: String,
-    default: ''
-  }
+withDefaults(defineProps<{
+  modelValue: boolean;
+  title?: string;
+}>(), {
+  title: ''
 });
 
-const emit = defineEmits(['update:model-value']);
+const emit = defineEmits<{(event: 'update:model-value', value: boolean): void}>();
 </script>
