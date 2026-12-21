@@ -8,16 +8,13 @@
 </template>
 
 <script setup lang="ts">
-defineProps({
-  modelValue: {
-    type: String,
-    default: ''
-  },
-  placeholder: {
-    type: String,
-    default: ''
-  }
-})
+withDefaults(defineProps<{
+    modelValue?: string;
+    placeholder?: string;
+}>(), {
+  modelValue: '',
+  placeholder: ''
+});
 
-const emit = defineEmits(['update:model-value']);
+const emit = defineEmits<{(event: 'update:model-value', value: string | number | null): void}>();
 </script>
