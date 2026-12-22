@@ -4,9 +4,11 @@ import UButton from '@/components/registration-page/UButton.vue'
 import UModal from '@/components/registration-page/UModal.vue'
 import UInput from '@/components/registration-page/UInput.vue'
 import UForm from '@/components/registration-page/UForm.vue'
+import UserName from '@/components/registration-page/UserName.vue'
 
 interface UserData {
-  name: string;
+  firstName: string;
+  lastName: string;
   phone: string;
   email: string;
 }
@@ -15,13 +17,15 @@ const isModalOpen = ref(false);
 const isDataSaved = ref(false);
 
 const formData = ref<UserData>({
-  name: '',
+  firstName: '',
+  lastName: '',
   phone: '',
   email: ''
 });
 
 const savedData = ref<UserData>({
-  name: '',
+  firstName: '',
+  lastName: '',
   phone: '',
   email: ''
 });
@@ -33,7 +37,7 @@ function openModal() {
 function saveData() {
   savedData.value = { ...formData.value };
   isDataSaved.value = true;
-  formData.value = { name: '', phone: '', email: '' };
+  formData.value = { firstName: '', lastName: '', phone: '', email: '' };
   isModalOpen.value = false;
 };
 </script>
@@ -43,7 +47,8 @@ function saveData() {
     <div class="content-wrapper">
 
       <div v-if="isDataSaved" class="user-data">
-        <p><strong>ФИО:</strong> {{ savedData.name }}</p>
+        <p><strong>Имя:</strong> {{ savedData.firstName }}</p>
+        <p><strong>Фамилия:</strong> {{ savedData.lastName }}</p>
         <p><strong>Телефон:</strong> {{ savedData.phone }}</p>
         <p><strong>Email:</strong> {{ savedData.email }}</p>
       </div>
@@ -53,7 +58,13 @@ function saveData() {
 
     <UModal v-model="isModalOpen" title="Регистрация">
       <UForm>
-        <UInput v-model="formData.name" placeholder="ФИО" />
+        <UserName
+        v-model:first-name="formData.firstName"
+        first-name-placeholder="Имя"
+
+        v-model:last-name="formData.lastName"
+        last-name-placeholder="Фамилия"
+        />
         <UInput v-model="formData.phone" placeholder="Телефон" />
         <UInput v-model="formData.email" placeholder="Email" />
       </UForm>
