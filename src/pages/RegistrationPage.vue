@@ -32,16 +32,29 @@ const savedData = ref<UserData>({
 
 function openModal() {
   isModalOpen.value = true;
-};
+}
 
 const isLoading = ref(false);
 
 async function saveData() {
   isLoading.value = true;
   try {
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    await fetch('/sign-up');
+    // await new Promise(resolve => setTimeout(resolve, 1500));
+    // await fetch('/sign-up');
 
+    await fetch('/sign-up', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        firstName: formData.value.firstName,
+        lastName: formData.value.lastName,
+        phone: formData.value.phone,
+        email: formData.value.email
+      })
+    })
+    
     savedData.value = { ...formData.value };
     isDataSaved.value = true;
     formData.value = { firstName: '', lastName: '', phone: '', email: '' };
@@ -53,7 +66,7 @@ async function saveData() {
   finally {
     isLoading.value = false;
   }
-};
+}
 </script>
 
 <template>
