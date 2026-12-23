@@ -34,11 +34,25 @@ function openModal() {
   isModalOpen.value = true;
 };
 
-function saveData() {
-  savedData.value = { ...formData.value };
-  isDataSaved.value = true;
-  formData.value = { firstName: '', lastName: '', phone: '', email: '' };
-  isModalOpen.value = false;
+const isLoading = ref(false);
+
+async function saveData() {
+  isLoading.value = true;
+  try {
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    await fetch('/sign-up');
+
+    savedData.value = { ...formData.value };
+    isDataSaved.value = true;
+    formData.value = { firstName: '', lastName: '', phone: '', email: '' };
+    isModalOpen.value = false;
+  }
+  catch (error) {
+    console.log('Произошла ошибка: ', error);
+  }
+  finally {
+    isLoading.value = false;
+  }
 };
 </script>
 
@@ -70,7 +84,7 @@ function saveData() {
       </UForm>
 
       <div class="q-mt-md">
-        <UButton label="Сохранить" @click="saveData" />
+        <UButton :loading="isLoading" label="Сохранить" @click="saveData" />
       </div>
     </UModal>
 
