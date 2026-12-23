@@ -6,6 +6,8 @@ import UInput from '@/components/registration-page/UInput.vue'
 import UForm from '@/components/registration-page/UForm.vue'
 import UserName from '@/components/registration-page/UserName.vue'
 
+import { api } from '@/boot/axios'
+
 interface UserData {
   firstName: string;
   lastName: string;
@@ -42,7 +44,7 @@ async function saveData() {
     // await new Promise(resolve => setTimeout(resolve, 1500));
     // await fetch('/sign-up');
 
-    await fetch('/sign-up', {
+    /* await fetch('/sign-up', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -53,8 +55,15 @@ async function saveData() {
         phone: formData.value.phone,
         email: formData.value.email
       })
+    }) */
+
+    await api.post('/sign-up', {
+        firstName: formData.value.firstName,
+        lastName: formData.value.lastName,
+        phone: formData.value.phone,
+        email: formData.value.email
     })
-    
+
     savedData.value = { ...formData.value };
     isDataSaved.value = true;
     formData.value = { firstName: '', lastName: '', phone: '', email: '' };
